@@ -11,16 +11,23 @@ public class Search {
 
         System.out.println("Enter the name of the movie you want to search for: ");
         Scanner searchMovie = new Scanner(System.in);
-        String searchResult = searchMovie.nextLine();
+        var searchResult = searchMovie.nextLine();
+
+        String address = "https://www.omdbapi.com/?t=" + searchResult + "&apikey=a05c91a";
+
+        if(searchResult.contains(" ")){
+            address = "https://www.omdbapi.com/?t=" + searchResult.replace(" ", "+") + "&apikey=a05c91a";
+        }
 
         HttpClient client = HttpClient.newHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://www.omdbapi.com/?t=Avengers&apikey=a05c91a"))
+                .uri(URI.create(address))
                 .build();
         HttpResponse<String> response = client
                 .send(request, HttpResponse.BodyHandlers.ofString());
         System.out.println(response.body());
+
 
     }
 }
