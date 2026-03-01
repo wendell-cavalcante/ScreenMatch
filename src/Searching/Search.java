@@ -1,4 +1,10 @@
 package Searching;
+import InformationMovies.InformationsMovies;
+import InformationMovies.TitlesOmdb;
+import com.google.gson.FieldNamingPolicy;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -26,8 +32,17 @@ public class Search {
                 .build();
         HttpResponse<String> response = client
                 .send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println(response.body());
 
+        String json = response.body();
+        System.out.println(json);
+
+
+
+        // This instancy type, make the variable not upper case, allowing to read every type of Json file.
+        Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
+        TitlesOmdb moviesInformation = gson.fromJson(json, TitlesOmdb.class);
+        System.out.println(moviesInformation);
+        InformationsMovies information = new InformationsMovies(moviesInformation);
 
     }
 }
