@@ -24,25 +24,40 @@ public class Search {
         if(searchResult.contains(" ")){
             address = "https://www.omdbapi.com/?t=" + searchResult.replace(" ", "+") + "&apikey=a05c91a";
         }
+        try {
+            HttpClient client = HttpClient.newHttpClient();
 
-        HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(address))
+                    .build();
+            HttpResponse<String> response = client
+                    .send(request, HttpResponse.BodyHandlers.ofString());
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(address))
-                .build();
-        HttpResponse<String> response = client
-                .send(request, HttpResponse.BodyHandlers.ofString());
+            // Transform the (response.body) in a String variable
+            String json = response.body();
 
-        String json = response.body();
-        System.out.println(json);
+            // Print the (json) that represents the (response.body) as a variable of the type String
+            System.out.println(json);
 
 
 
-        // This instancy type, make the variable not upper case, allowing to read every type of Json file.
-        Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
-        TitlesOmdb moviesInformation = gson.fromJson(json, TitlesOmdb.class);
-        System.out.println(moviesInformation);
-        InformationsMovies information = new InformationsMovies(moviesInformation);
+            // This instancy type, make the variable not upper case, allowing to read every type of Json file.
+            Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
+
+            // Transform the (json // response.body) into an object on the (TitlesOmdb) class
+            TitlesOmdb moviesInformation = gson.fromJson(json, TitlesOmdb.class);
+            System.out.println(moviesInformation);
+
+
+            InformationsMovies information = new InformationsMovies(moviesInformation);
+        } catch(NumberFormatException e){
+
+            System.out.println("There's something wrong (error)");
+            System.out.println(e.getMessage());
+
+        }
+
+        System.out.println("The program has ben ended");
 
     }
 }
